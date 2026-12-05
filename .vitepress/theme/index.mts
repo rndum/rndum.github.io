@@ -4,6 +4,7 @@ import './style.css'
 import ProfileHeader from '../../components/ProfileHeader.vue'
 import Timeline from '../../components/Timeline.vue'
 import VideoGrid from '../../components/VideoGrid.vue'
+import TeachingGrid from '../../components/TeachingGrid.vue'
 
 export default {
     extends: DefaultTheme,
@@ -11,5 +12,6 @@ export default {
         app.component('ProfileHeader', ProfileHeader)
         app.component('Timeline', Timeline)
         app.component('VideoGrid', VideoGrid)
+        app.component('TeachingGrid', TeachingGrid)
     }
 }

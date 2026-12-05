@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="640" height="360" fill="#0f2942"/>
+  <g stroke="#1a3b5c" stroke-width="1">
+    <path d="M0 90H640M0 180H640M0 270H640M160 0V360M320 0V360M480 0V360"/>
+  </g>
+  <polyline points="40,300 120,282 200,288 280,246 360,226 440,170 520,150 600,96" fill="none" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/>
+  <text x="40" y="78" fill="#fcd34d" font-size="22" letter-spacing="3" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">FIN 3414</text>
+  <text x="40" y="132" fill="#ffffff" font-size="40">Intermediate</text>
+  <text x="40" y="178" fill="#ffffff" font-size="40">Corporate Finance</text>
+  <text x="40" y="214" fill="#cbd5e1" font-size="18" font-style="italic">An interactive textbook</text>
+</svg>
