@@ -16,6 +16,26 @@ export default defineConfig({
     },
     // Force clean URLs
     cleanUrls: true,
+    vite: {
+        plugins: [{
+            // Dev only: serve public/<dir>/index.html for /<dir> and /<dir>/,
+            // matching how GitHub Pages serves folders (e.g. /teaching/corpfin/).
+            name: 'public-dir-index',
+            configureServer(server) {
+                server.middlewares.use(async (req, _res, next) => {
+                    const { existsSync } = await import('fs')
+                    const { resolve } = await import('path')
+                    const [path, query = ''] = (req.url || '').split('?')
+                    const dir = path.replace(/\/$/, '')
+                    if (dir && !/\.[a-z0-9]+$/i.test(dir) &&
+                        existsSync(resolve(server.config.publicDir, '.' + dir, 'index.html'))) {
+                        req.url = dir + '/index.html' + (query ? '?' + query : '')
+                    }
+                    next()
+                })
+            }
+        }]
+    },
     srcExclude: ['_legacy_backup/**'],
     buildEnd: async (siteConfig) => {
         // Create .nojekyll file for GitHub Pages
